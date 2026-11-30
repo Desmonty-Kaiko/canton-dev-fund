@@ -11,8 +11,8 @@
 | Proposal Type | RFP-aligned |
 | RFP / Roadmap Area | Financial Markets, Standards & Verification: [RFP 11, Public verifiability](../../2026-2028-strategic-roadmap.md#financial-markets-standards--verification) |
 | Champion | Charles Desmonty, Kaiko ([@Desmonty-Kaiko](https://github.com/Desmonty-Kaiko)), Financial Workflows & Composability SIG |
-| Total Funding Request | Up to 8,791,667 CC: 7,491,667 CC for Milestones 1 to 4 and up to 1,300,000 CC in adoption payments ($1,055,000 at a $0.12 baseline, each payment adjusted to a 7-day TWAP) |
-| Project Duration | 20 months: first DA Utility issuers in production by month 8, then 12 months of maintenance and adoption |
+| Total Funding Request | Up to 9,991,667 CC: 7,491,667 CC for Milestones 1 to 4 and up to 2,500,000 CC in adoption payments ($1,199,000 at a $0.12 baseline, each payment adjusted to a 7-day TWAP) |
+| Project Duration | 20 months: production-ready release by month 6, rollout material by month 8, then 12 months of maintenance and adoption |
 | Label | financial-workflows-composability (SIG: Financial Workflows & Composability) |
 
 ---
@@ -29,7 +29,7 @@ Kaiko would build the Issuer Data Gateway, open-source software (Apache-2.0) thr
 
 Consumers read one Consumer API, the same on every gateway. An issuer and a consumer agree directly on what is shared, without an intermediary.
 
-Each issuer chooses how its gateway runs: self-hosted on its own infrastructure, or managed by a hosting provider such as Kaiko. In both cases only the issuer decides what is shared and issues the keys. DA Utility is the design partner: its registry gets an option that feeds a client's gateway, and its clients are the first issuers in production. The grant funds the open-source release, its rollout and a year of maintenance: 7,491,667 CC ($899,000 at $0.12 per CC), plus up to 1,300,000 CC paid per issuer publishing and per consumer integrating in production.
+Each issuer chooses how its gateway runs: self-hosted on its own infrastructure, or managed by a hosting provider such as Kaiko. In both cases only the issuer decides what is shared and issues the keys. DA Utility is the design partner for the catalogue and the Push API. Any application that holds an issuer's records can feed its gateway, and the option DA Utility plans in its registry is one example. The grant funds the open-source release, its rollout material and a year of maintenance: 7,491,667 CC ($899,000 at $0.12 per CC), plus up to 2,500,000 CC paid per asset issuer publishing in production.
 
 ---
 
@@ -47,7 +47,7 @@ Each issuer chooses how its gateway runs: self-hosted on its own infrastructure,
 | :- | :- | :- |
 | Issuer | Willingness to share differs per issuer, per instrument and per consumer | Per instrument, the approver sets the shareable metrics, then the audience of each: public or named consumers. Everything else stays with the issuer. |
 | Issuer | Compliance approves only with a record of what is shared and with whom | Audit log of every sharing change and key event, with export; external audit report and security documentation pack. |
-| Issuer | As little as possible to deploy and build | An issuer that prefers to deploy nothing has its gateway hosted. A DA Utility client enables the registry option that feeds its gateway; other issuers use the reference backend, which posts figures from a database or a spreadsheet. |
+| Issuer | As little as possible to deploy and build | An issuer that prefers to deploy nothing has its gateway hosted. An issuer whose registry or other application integrates with the Push API, as DA Utility plans for its registry, builds no data pipeline; other issuers use the reference backend, which posts figures from a database or a spreadsheet. |
 | Issuer | Control of access, whoever hosts the gateway | Only the issuer's approvers issue, scope and revoke API keys. A hosting provider runs the infrastructure and takes no part in sharing decisions. |
 | Consumer | The same definitions and format from every issuer | One metric catalogue, one OpenAPI specification and one conformance suite for every gateway. |
 | Consumer | Coverage that varies per issuer must be explicit | Each response states whether a metric is published, opted out or has no data. |
@@ -57,7 +57,7 @@ Each issuer chooses how its gateway runs: self-hosted on its own infrastructure,
 
 **The network.** Canton assets appear in the cross-network figures on which tokenised assets are evaluated.
 
-**Adoption.** The DA Utility registry integration goes to production in Milestone 3, with its first clients publishing through their gateways. Adoption payments are made only per issuer publishing in production and per consumer integration.
+**Adoption.** Adoption is counted per asset issuer publishing through its gateway in production, whichever system feeds it, and adoption payments are made only on that basis. Registries and other applications that integrate with the Push API, such as the DA Utility registry, shorten an issuer's path to production.
 
 ---
 
@@ -67,7 +67,7 @@ Each issuer chooses how its gateway runs: self-hosted on its own infrastructure,
 
 **Problem.** A Canton asset issuer has no standard way to share data about its instruments under its own control, and data consumers have no common definitions or API to read it.
 
-**Intended outcome.** A release that an issuer runs itself or has hosted, through which it shares a fixed catalogue of metrics with the audiences it chooses; the DA Utility registry feeding its clients' gateways in production; consumers reading the same Consumer API on every gateway.
+**Intended outcome.** A release that an issuer runs itself or has hosted, through which it shares a fixed catalogue of metrics with the audiences it chooses; asset issuers publishing through their gateways in production; consumers reading the same Consumer API on every gateway.
 
 ### Implementation Mechanics
 
@@ -119,7 +119,7 @@ The issuer and each consumer agree between themselves on the metrics the consume
 
 #### Metric catalogue v1
 
-The catalogue is the gateway's data model: the full list of what an issuer can share, defined with DA Utility on the token standard so that every gateway serves the same data. Version 1 has five metrics and an instrument descriptor. Definitions are written against the token standard V2 account model (CIP-0112), where mints and burns are transfer legs from and to the instrument admin's special accounts, and cover V1 (CIP-0056) assets through the V1 rules in the table. They are stated in terms of the holdings and the event log of the instrument admin. The party that computes and pushes the figures answers for their accuracy: DA for DA Utility clients, the issuer otherwise. Total supply, name, symbol and decimals match the Token Metadata API, so a consumer can cross-check them against the registry's endpoint.
+The catalogue is the gateway's data model: the full list of what an issuer can share, defined with DA Utility on the token standard so that every gateway serves the same data. Version 1 has five metrics and an instrument descriptor. Definitions are written against the token standard V2 account model (CIP-0112), where mints and burns are transfer legs from and to the instrument admin's special accounts, and cover V1 (CIP-0056) assets through the V1 rules in the table. They are stated in terms of the holdings and the event log of the instrument admin. The party that computes and pushes the figures answers for their accuracy: the issuer, or its registry where the registry pushes them. Total supply, name, symbol and decimals match the Token Metadata API, so a consumer can cross-check them against the registry's endpoint.
 
 | Metric | Definition | Unit | Window |
 | :- | :- | :- | :- |
@@ -191,7 +191,7 @@ One release, two ways to run it, chosen by each issuer. Approvers and consumers 
 
 **Feeding a gateway.** Figures enter through the Push API, over HTTPS, from a system the issuer authorises, wherever the gateway runs.
 
-- **Registry option.** DA Utility adds an option to its registry that pushes a client's figures to the client's gateway, self-hosted or managed. The client builds no data pipeline.
+- **Registry or other application.** A registry, or any other application that holds the issuer's records, integrates with the Push API and pushes a client's figures to the client's gateway, self-hosted or managed. The client builds no data pipeline. DA Utility plans this as an option in its registry.
 - **Issuer's own system.** The issuer computes the figures from its records and posts them, or uses the reference backend to post them from a database or a spreadsheet.
 - **Provider with ledger access.** A provider that reads the issuer's party, through the issuer's Ledger API or by hosting the party on its own participant in observation mode, can compute the figures and push them. This path is designed separately from this grant and leaves the gateway and its APIs unchanged.
 
@@ -215,7 +215,7 @@ One release, two ways to run it, chosen by each issuer. Approvers and consumers 
 | :- | :- | :- |
 | Canton Asset Data Feed, Fairmint ([#890](https://github.com/canton-foundation/canton-dev-fund/pull/890), open, RFP 11) | Open, pull-based feed format for asset-level metrics, with daily declarations on Canton | Complementary layer. CADF defines how public metrics are published and anchored; the Issuer Data Gateway is the issuer-side system that ingests figures, applies the issuer's sharing choices and serves public and keyed endpoints. Catalogue v1 is offered to CADF as its tokenised-asset profile, and CADF's reference publisher can read a gateway's Consumer API as its data source. |
 | Token Metadata API (CIP-0056, kept by CIP-0112) | Current instrument facts per registry, including total supply where the registry reports it | Same identifiers and definitions. The Issuer Data Gateway adds history, holders, flows, sharing controls and keys. |
-| DA Utility | Registry service for assets that DA's clients issue on Canton | Design partner. DA adds a registry option that pushes a client's figures to the client's gateway, and its clients are the first issuers in production. Each client chooses a self-hosted or a managed gateway. |
+| DA Utility | Registry service for assets that DA's clients issue on Canton | Design partner for the catalogue and the Push API. DA plans a registry option that pushes a client's figures to the client's gateway, one example of an application integrating with the Push API. Each client chooses a self-hosted or a managed gateway. |
 | Third-party data access, Digital Asset ([documentation](https://docs.digitalasset.com/third-party-data-access)) | Gives a provider party-level visibility of an issuer's transactions, through the issuer's Ledger API or through party replication to the provider's participant | Different grain. That access serves providers that need transactions, such as compliance monitoring and accounting. The gateway shares approved aggregates, per metric and per consumer, and gives no ledger access. A provider holding such access can compute catalogue figures and push them to the issuer's gateway. |
 
 ### Backward Compatibility
@@ -249,14 +249,15 @@ One release, two ways to run it, chosen by each issuer. Approvers and consumers 
   - Hardening, an external code audit with retest, and a security documentation pack for issuers' compliance reviews.
 - **Acceptance:** the audit report is published, with every critical and high finding fixed and retested; the release is tagged with its Helm chart, and the SDKs are published.
 
-### Milestone 3: DA Utility in production
+### Milestone 3: Rollout material and integration guide
 
 - **Estimated Delivery:** month 8 after approval
-- **Focus:** the DA Utility registry integration and the first issuers in production.
+- **Focus:** what issuers, and the applications that feed their gateways, need to go to production.
 - **Deliverables / Value Metrics:**
-  - DA Utility's registry option live in production, feeding its first clients' gateways, self-hosted or managed.
-  - Documentation, operator runbooks and two workshops for issuer operators and consumers.
-- **Acceptance:** at least one DA Utility client's production gateway, fed by the registry option, serves catalogue metrics for at least one instrument through the Consumer API, confirmed in writing by DA; documentation and runbooks are published and both workshops are held.
+  - Documentation and operator runbooks for self-hosted and managed gateways.
+  - Integration guide for registries and other applications that feed gateways through the Push API.
+  - Two workshops for issuer operators, integrators and consumers.
+- **Acceptance:** documentation, runbooks and the integration guide are published in the public repository; both workshops are held and their recordings are public.
 
 ### Milestone 4: Maintenance and consumer onboarding
 
@@ -270,9 +271,9 @@ One release, two ways to run it, chosen by each issuer. Approvers and consumers 
 
 ### Adoption payments
 
-- **Estimated Delivery:** as they occur, months 8 to 20
-- **Issuer:** an issuer publishes at least one catalogue metric for at least one instrument on its production gateway, self-hosted or managed, for 30 consecutive days, confirmed in writing by the issuer. Each issuer counts once.
-- **Consumer:** a named third party (explorer, analytics platform, dashboard, index or data provider) reads a production deployment through the Consumer API and shows or uses the figures in its production product, confirmed in writing. Kaiko and its affiliates do not count.
+- **Estimated Delivery:** as they occur, months 6 to 20
+- **Counted:** an asset issuer publishes at least one catalogue metric for at least one instrument on its production gateway, self-hosted or managed, for 30 consecutive days, confirmed in writing by the issuer. Each issuer counts once, whichever system feeds its gateway.
+- **Integrations:** a registry or application that integrates with the Push API is paid nothing under this grant. It brings its clients to production faster, and each of those issuers counts as above.
 
 ---
 
@@ -288,7 +289,7 @@ The Tech & Ops Committee will evaluate completion based on:
 Project-specific conditions:
 
 - Each milestone's **Acceptance** line is its payment gate, checked from published evidence or written confirmation.
-- A deployment counted for Milestone 3 or for an adoption payment passes the read-only conformance checks, and a reviewer designated by the Committee can read its figures through a public metric or a reviewer key.
+- A deployment counted for an adoption payment passes the read-only conformance checks, and a reviewer designated by the Committee can read its figures through a public metric or a reviewer key.
 - A counted deployment serves catalogue metrics only: no party identifiers, positions or transactions.
 
 ---
@@ -303,7 +304,7 @@ Project-specific conditions:
 
 ## Funding
 
-**Total Funding Request:** up to 8,791,667 CC ($1,055,000 at the $0.12 baseline): 7,491,667 CC ($899,000) for Milestones 1 to 4, and up to 1,300,000 CC ($156,000) in adoption payments.
+**Total Funding Request:** up to 9,991,667 CC ($1,199,000 at the $0.12 baseline): 7,491,667 CC ($899,000) for Milestones 1 to 4, and up to 2,500,000 CC ($300,000) in adoption payments.
 
 ### Payment Breakdown by Milestone
 
@@ -313,11 +314,12 @@ Each payment is due on Committee acceptance.
 | :- | :- | -: | -: |
 | Milestone 1: Core release and metric catalogue v1 | Month 4 | $462,000 | 3,850,000 |
 | Milestone 2: Production readiness and external audit | Month 6 | $311,000 | 2,591,667 |
-| Milestone 3: DA Utility in production | Month 8 | $52,500 | 437,500 |
+| Milestone 3: Rollout material and integration guide | Month 8 | $52,500 | 437,500 |
 | Milestone 4: Maintenance and consumer onboarding | Quarterly, months 8 to 20 | $73,500, or $18,375 per quarter | 612,500, or 153,125 per quarter |
-| Adoption: issuer publishing in production | As they occur, up to 10 | $12,000 each | 100,000 each, up to 1,000,000 |
-| Adoption: consumer integration | As they occur, up to 4 | $9,000 each | 75,000 each, up to 300,000 |
-| **Total** | | **up to $1,055,000** | **up to 8,791,667** |
+| Adoption: asset issuer publishing in production | As they occur, up to 10 | $30,000 each | 250,000 each, up to 2,500,000 |
+| **Total** | | **up to $1,199,000** | **up to 9,991,667** |
+
+Milestones 1 to 4 are accepted on Kaiko's deliverables alone. Production use is paid only through adoption payments, per asset issuer.
 
 ### Cost Basis
 
@@ -337,7 +339,7 @@ Each payment is due on Committee acceptance.
 | Hardening and audit remediation | 2.5 | $52,500 | 2 |
 | External code audit with retest | | $80,000 | 2 |
 | Security documentation pack for issuers' compliance reviews | 0.5 | $10,500 | 2 |
-| Documentation, operator runbooks, two workshops | 1 | $21,000 | 3 |
+| Documentation, operator runbooks, integration guide, two workshops | 1 | $21,000 | 3 |
 | Project management and specification governance | 1.5 | $31,500 | 3 |
 | Consumer onboarding: explorers, analytics platforms and dashboards | 1 | $21,000 | 4 |
 | Open-source release maintenance, 12 months | 2.5 | $52,500 | 4 |
@@ -355,8 +357,8 @@ CC amounts are computed at a baseline of $0.12 per CC. Each disbursement is adju
 
 Upon release, Kaiko will collaborate with the Foundation on:
 
-- Announcement coordination for the open-source release (Milestone 1) and for the first production deployment (Milestone 3), with DA Utility's agreement
-- A technical blog on sharing issuer data from a private network, and a case study of the DA Utility integration
+- Announcement coordination for the open-source release (Milestone 1) and for the first issuer in production, with the issuer's agreement
+- A technical blog on sharing issuer data from a private network, and a case study of the first issuer in production
 - Developer and ecosystem promotion through the public sandbox, the SDKs and the two workshops
 
 ---
@@ -365,7 +367,7 @@ Upon release, Kaiko will collaborate with the Foundation on:
 
 Tokenised assets are compared on supply, holders and activity. On public chains these figures come from the ledger; on Canton, only the issuer can supply them. Without a standard way to do so, Canton assets are absent from the explorers, analytics platforms, dashboards and indices where markets form views, or reach them through one-off integrations that each issuer and each platform must build and review.
 
-With one release and one catalogue, an issuer decides what it shares and with whom, changes that decision at any time and keeps the record its compliance team asks for. A data consumer integrates once and reads every gateway the same way, whatever subset each issuer grants. The issuer and the consumer deal with each other directly. The first issuers in production are DA Utility clients, fed by their registry; the release is open to every token standard registry, V1 (CIP-0056) and V2 (CIP-0112), including decentralised issuers.
+With one release and one catalogue, an issuer decides what it shares and with whom, changes that decision at any time and keeps the record its compliance team asks for. A data consumer integrates once and reads every gateway the same way, whatever subset each issuer grants. The issuer and the consumer deal with each other directly. The release is open to every token standard registry, V1 (CIP-0056) and V2 (CIP-0112), including decentralised issuers. Registries and other applications that integrate with the Push API, such as DA Utility, bring their clients to production without a data pipeline.
 
 ---
 
