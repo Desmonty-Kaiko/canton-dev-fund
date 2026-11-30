@@ -11,7 +11,7 @@
 | Proposal Type | RFP-aligned |
 | RFP / Roadmap Area | Financial Markets, Standards & Verification: [RFP 11, Public verifiability](../../2026-2028-strategic-roadmap.md#financial-markets-standards--verification) |
 | Champion | Charles Desmonty, Kaiko ([@Desmonty-Kaiko](https://github.com/Desmonty-Kaiko)), Financial Workflows & Composability SIG |
-| Total Funding Request | Up to 9,991,667 CC: 7,491,667 CC for Milestones 1 to 4 and up to 2,500,000 CC in adoption payments ($1,199,000 at a $0.12 baseline, each payment adjusted to a 7-day TWAP) |
+| Total Funding Request | Up to 15,491,667 CC: 7,491,667 CC for Milestones 1 to 4 and up to 8,000,000 CC in adoption payments ($1,859,000 at a $0.12 baseline, each payment adjusted to a 7-day TWAP) |
 | Project Duration | 20 months: production-ready release by month 6, rollout material by month 8, then 12 months of maintenance and adoption |
 | Label | financial-workflows-composability (SIG: Financial Workflows & Composability) |
 
@@ -29,7 +29,7 @@ Kaiko would build the Issuer Data Gateway, open-source software (Apache-2.0) thr
 
 Consumers read one Consumer API, the same on every gateway. An issuer and a consumer agree directly on what is shared, without an intermediary.
 
-Each issuer chooses how its gateway runs: self-hosted on its own infrastructure, or managed by a hosting provider such as Kaiko. In both cases only the issuer decides what is shared and issues the keys. DA Utility is the design partner for the catalogue and the Push API. Any application that holds an issuer's records can feed its gateway, and the option DA Utility plans in its registry is one example. The grant funds the open-source release, its rollout material and a year of maintenance: 7,491,667 CC ($899,000 at $0.12 per CC), plus up to 2,500,000 CC paid per asset issuer publishing in production.
+Each issuer chooses how its gateway runs: self-hosted on its own infrastructure, or managed by a hosting provider such as Kaiko. In both cases only the issuer decides what is shared and issues the keys. DA Utility is the design partner for the catalogue and the Push API. Any application that holds an issuer's records can feed its gateway, and the option DA Utility plans in its registry is one example. The grant funds the open-source release, its rollout material and a year of maintenance: 7,491,667 CC ($899,000 at $0.12 per CC), plus up to 8,000,000 CC paid per asset issuer publishing in production, more than half of the total request.
 
 ---
 
@@ -213,7 +213,7 @@ One release, two ways to run it, chosen by each issuer. Approvers and consumers 
 
 | Existing work | What it does | Relationship |
 | :- | :- | :- |
-| Canton Asset Data Feed, Fairmint ([#890](https://github.com/canton-foundation/canton-dev-fund/pull/890), open, RFP 11) | Open, pull-based feed format for asset-level metrics, with daily declarations on Canton | Complementary layer. CADF defines how public metrics are published and anchored; the Issuer Data Gateway is the issuer-side system that ingests figures, applies the issuer's sharing choices and serves public and keyed endpoints. Catalogue v1 is offered to CADF as its tokenised-asset profile, and CADF's reference publisher can read a gateway's Consumer API as its data source. |
+| Canton Asset Data Feed, Fairmint ([#890](https://github.com/canton-foundation/canton-dev-fund/pull/890), approved November 2026, RFP 11) | Open, pull-based feed format for asset-level metrics, with daily declarations on Canton | Complementary layer. CADF defines how public metrics are published and anchored; the Issuer Data Gateway is the issuer-side system that ingests figures, applies the issuer's sharing choices and serves public and keyed endpoints. Catalogue v1 is offered to CADF as its tokenised-asset profile, and CADF's reference publisher can read a gateway's Consumer API as its data source. |
 | Token Metadata API (CIP-0056, kept by CIP-0112) | Current instrument facts per registry, including total supply where the registry reports it | Same identifiers and definitions. The Issuer Data Gateway adds history, holders, flows, sharing controls and keys. |
 | DA Utility | Registry service for assets that DA's clients issue on Canton | Design partner for the catalogue and the Push API. DA plans a registry option that pushes a client's figures to the client's gateway, one example of an application integrating with the Push API. Each client chooses a self-hosted or a managed gateway. |
 | Third-party data access, Digital Asset ([documentation](https://docs.digitalasset.com/third-party-data-access)) | Gives a provider party-level visibility of an issuer's transactions, through the issuer's Ledger API or through party replication to the provider's participant | Different grain. That access serves providers that need transactions, such as compliance monitoring and accounting. The gateway shares approved aggregates, per metric and per consumer, and gives no ledger access. A provider holding such access can compute catalogue figures and push them to the issuer's gateway. |
@@ -304,7 +304,7 @@ Project-specific conditions:
 
 ## Funding
 
-**Total Funding Request:** up to 9,991,667 CC ($1,199,000 at the $0.12 baseline): 7,491,667 CC ($899,000) for Milestones 1 to 4, and up to 2,500,000 CC ($300,000) in adoption payments.
+**Total Funding Request:** up to 15,491,667 CC ($1,859,000 at the $0.12 baseline): 7,491,667 CC ($899,000) for Milestones 1 to 4, and up to 8,000,000 CC ($960,000) in adoption payments.
 
 ### Payment Breakdown by Milestone
 
@@ -316,10 +316,10 @@ Each payment is due on Committee acceptance.
 | Milestone 2: Production readiness and external audit | Month 6 | $311,000 | 2,591,667 |
 | Milestone 3: Rollout material and integration guide | Month 8 | $52,500 | 437,500 |
 | Milestone 4: Maintenance and consumer onboarding | Quarterly, months 8 to 20 | $73,500, or $18,375 per quarter | 612,500, or 153,125 per quarter |
-| Adoption: asset issuer publishing in production | As they occur, up to 10 | $30,000 each | 250,000 each, up to 2,500,000 |
-| **Total** | | **up to $1,199,000** | **up to 9,991,667** |
+| Adoption: asset issuer publishing in production | As they occur, up to 10 | $96,000 each | 800,000 each, up to 8,000,000 |
+| **Total** | | **up to $1,859,000** | **up to 15,491,667** |
 
-Milestones 1 to 4 are accepted on Kaiko's deliverables alone. Production use is paid only through adoption payments, per asset issuer.
+Milestones 1 to 4 are accepted on Kaiko's deliverables alone. Production use is paid only through adoption payments, per asset issuer. Adoption payments are 51.6% of the total request, so more than half of the funding is paid only if asset issuers publish in production.
 
 ### Cost Basis
 
