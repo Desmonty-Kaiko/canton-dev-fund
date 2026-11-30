@@ -6,7 +6,7 @@
 | :---- | :---- |
 | Organization | Kaiko |
 | Author / Primary Contact | Charles Desmonty, Kaiko ([@Desmonty-Kaiko](https://github.com/Desmonty-Kaiko)) |
-| Status | Draft |
+| Status | Submitted |
 | Created | 2026-10-22 |
 | Proposal Type | RFP-aligned |
 | RFP / Roadmap Area | Financial Markets, Standards & Verification: [RFP 11, Public verifiability](../../2026-2028-strategic-roadmap.md#financial-markets-standards--verification) |
@@ -228,7 +228,7 @@ One release, two ways to run it, chosen by each issuer. Approvers and consumers 
 
 ### Milestone 1: Core release and metric catalogue v1
 
-- **Estimated Delivery:** month 4 after approval
+- **Committed Date:** month 4 after approval
 - **Focus:** the five components, the catalogue and its specification, and a public sandbox.
 - **Deliverables / Value Metrics:**
   - Push API, metrics store, UI, API keys and Consumer API, released under Apache-2.0 in a public repository.
@@ -239,7 +239,7 @@ One release, two ways to run it, chosen by each issuer. Approvers and consumers 
 
 ### Milestone 2: Production readiness and external audit
 
-- **Estimated Delivery:** month 6 after approval
+- **Committed Date:** month 6 after approval
 - **Focus:** what issuers' operations and security teams need before production.
 - **Deliverables / Value Metrics:**
   - Operator features: SSO, roles, alerting, audit export.
@@ -251,7 +251,7 @@ One release, two ways to run it, chosen by each issuer. Approvers and consumers 
 
 ### Milestone 3: Rollout material and integration guide
 
-- **Estimated Delivery:** month 8 after approval
+- **Committed Date:** month 8 after approval
 - **Focus:** what issuers, and the applications that feed their gateways, need to go to production.
 - **Deliverables / Value Metrics:**
   - Documentation and operator runbooks for self-hosted and managed gateways.
@@ -261,7 +261,7 @@ One release, two ways to run it, chosen by each issuer. Approvers and consumers 
 
 ### Milestone 4: Maintenance and consumer onboarding
 
-- **Estimated Delivery:** quarterly, months 8 to 20
+- **Committed Date:** quarterly, months 8 to 20
 - **Focus:** keep the release current and bring consumers onto it.
 - **Deliverables / Value Metrics:**
   - Patches and release support on the two latest minor versions, including updates for token standard changes.
